@@ -96,6 +96,10 @@ function openClipboardURL() {
 api.mapkey('p', '#8Open clipboard URL in a new tab', oncePerKeypress(openClipboardURL),
     { repeatIgnore: true });
 
+// Ordered for the custom ZMK layout (mtk64/toucan): home row first, alternating
+// right/left hands from index to pinky, then top and bottom index/middle keys.
+api.Hints.setCharacters('jokalitenfsudvmc');
+
 // Match only the exported HTTPS origins; the site toggle cannot override this.
 settings.blocklistPattern = /^https:\/\/(?:sushida\.net|o24\.works)(?::443)?(?:\/|$)/i;
 
