@@ -153,6 +153,7 @@ alias gpuon='unset CUDA_VISIBLE_DIVICES'
 # alias byobu="history -a; history -c; history -r; byobu"
 alias color='for COLOR in {1..255}; do echo -en "\e[38;5;${COLOR}m${COLOR} "; done; echo;'
 alias nocolor="sed 's/\x1b\[[0-9;]*[mG]//g'"
+alias gradation='awk '\''BEGIN{for(i=0;i<256;i++){printf "\033[48;2;%d;%d;%dm \033[0m", i, i, i}print ""}'\'''
 
 function cmk(){
   cpath=$(pwd)
