@@ -59,6 +59,11 @@ repo=$(mktemp -d)
     git branch topic-branch
     assert_completion 1 topic-branch vgdiff top
     assert_completion 0 topic-branch vgdiff HEAD -- top
+    # `show` is a vgdiff subcommand, offered only as the first word.
+    assert_completion 1 show vgdiff sh
+    assert_completion 1 topic-branch vgdiff ""
+    assert_completion 0 show vgdiff HEAD sh
+    assert_completion 1 topic-branch vgdiff show top
 )
 rm -rf "$repo"
 [[ "$(complete -p vgdiff)" == *"-o default"* ]] || {
