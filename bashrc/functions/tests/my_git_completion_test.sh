@@ -55,4 +55,11 @@ source "$(dirname "${BASH_SOURCE[0]}")/../../bash_completion"
 assert_completion 1 --inline git diff --inl
 assert_completion 1 --inline git show --inl
 assert_completion 1 --inline git log --inl
+# Git completion is lazy-loaded; the mygit block must not depend on it.
+bash -c 'source /usr/share/bash-completion/bash_completion
+    source "$1"
+    complete -p mygit' _ "$(dirname "${BASH_SOURCE[0]}")/../../bash_completion" >/dev/null || {
+    printf 'mygit completion is not registered before git completion loads\n' >&2
+    exit 1
+}
 printf 'mygit completion tests passed\n'

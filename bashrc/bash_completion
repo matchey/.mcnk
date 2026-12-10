@@ -41,6 +41,10 @@ _byobu()
 }
 complete -F _byobu byobu
 
+# Git completion is lazy-loaded; load it now so __git_complete exists.
+if ! type __git_complete &>/dev/null && type __load_completion &>/dev/null; then
+    __load_completion git
+fi
 if type __git_complete &>/dev/null; then
     _mygit_completion() {
         local __git_diff_difftool_options="$__git_diff_difftool_options"
