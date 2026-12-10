@@ -74,6 +74,7 @@ fi
 source ${funcdir}/find_h_cpp.sh
 alias hcpp=find_h_cpp_list
 alias vhcpp='vim $hcppfiles'
+source ${funcdir}/vgdiff.sh
 
 alias ls="ls --color"
 alias sl="ls --color"

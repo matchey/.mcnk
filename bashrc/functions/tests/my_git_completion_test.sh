@@ -51,6 +51,21 @@ assert_completion 1 --dry-run git branch --dry
 assert_completion 1 --merged git branch --merg
 assert_completion 0 --delete-merged git status --delete-m
 
+repo=$(mktemp -d)
+(
+    cd "$repo"
+    git init -q
+    git -c user.name=t -c user.email=t@t -c commit.gpgsign=false commit -q --allow-empty -m init
+    git branch topic-branch
+    assert_completion 1 topic-branch vgdiff top
+    assert_completion 0 topic-branch vgdiff HEAD -- top
+)
+rm -rf "$repo"
+[[ "$(complete -p vgdiff)" == *"-o default"* ]] || {
+    printf 'vgdiff lacks file completion fallback\n' >&2
+    exit 1
+}
+
 source "$(dirname "${BASH_SOURCE[0]}")/../../bash_completion"
 assert_completion 1 --inline git diff --inl
 assert_completion 1 --inline git show --inl
