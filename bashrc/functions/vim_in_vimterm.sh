@@ -27,28 +27,19 @@ function cvim(){
     fi
 }
 
+# Open files in Vim, two per tab side by side; a C/C++ header and source of
+# the same name share a tab (:TabPairs in ~/.vimcnk). -R opens read-only.
 function vimv(){
-  if [[ "$1" == "-R" ]]; then
-    cmd="\view"
-    shift 1
-  else
-    cmd="\vim"
+  local cmd=vim
+  if [[ "${1-}" == "-R" ]]; then
+    cmd=view
+    shift
   fi
-  if [ $# -le 1 ];then
-    cmd+=" $@"
+  if (($# <= 1)); then
+    command "$cmd" "$@"
   else
-    cmd+=" -O2 $1 $2"
-    shift 2
-    local f1 f2
-    while f1=$1 f2=$2; shift 2;do
-      cmd+=" -c 'New $f1 $f2'"
-    done
-    if [[ $(( $# & 1)) = 1 ]]; then
-      cmd+=" -c 'New ${@: -1}' "
-    fi
-    cmd+=" -c tabnext"
+    command "$cmd" "$@" -c TabPairs
   fi
-  eval $cmd
 }
 
 function s:vertNTermCmd(){
