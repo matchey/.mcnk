@@ -51,8 +51,35 @@ assert_completion 1 --dry-run git branch --dry
 assert_completion 1 --merged git branch --merg
 assert_completion 0 --delete-merged git status --delete-m
 
+repo=$(mktemp -d)
+(
+    cd "$repo"
+    git init -q
+    git -c user.name=t -c user.email=t@t -c commit.gpgsign=false commit -q --allow-empty -m init
+    git branch topic-branch
+    assert_completion 1 topic-branch vgdiff top
+    assert_completion 0 topic-branch vgdiff HEAD -- top
+    # `show` is a vgdiff subcommand, offered only as the first word.
+    assert_completion 1 show vgdiff sh
+    assert_completion 1 topic-branch vgdiff ""
+    assert_completion 0 show vgdiff HEAD sh
+    assert_completion 1 topic-branch vgdiff show top
+)
+rm -rf "$repo"
+[[ "$(complete -p vgdiff)" == *"-o default"* ]] || {
+    printf 'vgdiff lacks file completion fallback\n' >&2
+    exit 1
+}
+
 source "$(dirname "${BASH_SOURCE[0]}")/../../bash_completion"
 assert_completion 1 --inline git diff --inl
 assert_completion 1 --inline git show --inl
 assert_completion 1 --inline git log --inl
+# Git completion is lazy-loaded; the mygit block must not depend on it.
+bash -c 'source /usr/share/bash-completion/bash_completion
+    source "$1"
+    complete -p mygit' _ "$(dirname "${BASH_SOURCE[0]}")/../../bash_completion" >/dev/null || {
+    printf 'mygit completion is not registered before git completion loads\n' >&2
+    exit 1
+}
 printf 'mygit completion tests passed\n'
